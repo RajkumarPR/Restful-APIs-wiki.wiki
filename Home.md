@@ -1,1 +1,1 @@
-Welcome to the Restful-APIs-wiki wiki!
+Welcome Java notes wiki
