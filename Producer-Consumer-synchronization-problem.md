@@ -77,3 +77,71 @@ public class ProducerConsumer {
 
 }
 ```
+# Using BlockingQueue
+
+The Java BlockingQueue interface, `java.util.concurrent.BlockingQueue`, represents a queue which is thread safe to put elements into, and take elements out of from. In other words, multiple threads can be inserting and taking elements concurrently from a Java BlockingQueue, without any concurrency problem.
+
+For more details I'll refer [BlockingQueue](http://tutorials.jenkov.com/java-util-concurrent/blockingqueue.html).
+```
+package com.rajkumar.ds.threads;
+
+import java.util.concurrent.BlockingQueue;
+import java.util.concurrent.LinkedBlockingQueue;
+
+public class ProducerConsumerBlockingQueue {
+
+    private BlockingQueue<Integer> blockingQueue = new LinkedBlockingQueue<>(10);
+    private int value = 0;
+
+    public static void main(String[] args) {
+        ProducerConsumerBlockingQueue pc = new ProducerConsumerBlockingQueue();
+        try {
+            Thread producer = new Thread(() -> {
+                pc.producer();
+            });
+            Thread consumer = new Thread(() -> {
+                pc.consumer();
+
+            });
+
+            producer.start();
+            consumer.start();
+
+            producer.join();
+            consumer.join();
+        } catch (InterruptedException ex) {
+            ex.printStackTrace();
+        }
+    }
+
+    private void producer() {
+        while (true) {
+            System.out.println("producer " + value++);
+            //returns true if the insertion was successful, otherwise, it will throw an  IllegalStateException
+            //blockingQueue.add(value);
+
+            //Use put() method : inserts an element into the queue and waits for a free slot if necessary
+            try {
+                blockingQueue.put(value);
+            } catch (InterruptedException e) {
+                e.printStackTrace();
+            }
+            //returns true if the insertion was successful, otherwise, it returns false
+            blockingQueue.offer(value);
+        }
+    }
+
+    private void consumer() {
+        while (true) {
+            System.out.println("Consume " + blockingQueue.poll());
+            try {
+                Thread.sleep(1000);
+            } catch (InterruptedException e) {
+                e.printStackTrace();
+            }
+        }
+    }
+
+}
+```
+
