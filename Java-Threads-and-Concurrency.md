@@ -11,10 +11,10 @@ All threads that are not daemon threads have died, either by returning from the 
 
 There are two ways to create a new thread of execution. 
 1. By extending `Thread` class. This extended or subclass should override the run method of class Thread.
-`package com.rajkumar.ds.threads;
+```java
+package com.rajkumar.threads;
 
 public class FirstWay extends Thread {
-
     @Override
     public void run(){
         System.out.println("Hello World");
@@ -24,10 +24,11 @@ public class FirstWay extends Thread {
         FirstWay firstWay = new FirstWay();
         firstWay.start();
     }
-}`
-
-2. A class implements the `Runnable `interface
-`package com.rajkumar.ds.threads;
+}
+```
+2. A class implements the `Runnable` interface
+```java
+package com.rajkumar.threads;
 
 public class SecondWay implements Runnable {
 
@@ -45,7 +46,46 @@ public class SecondWay implements Runnable {
         Thread thread = new Thread(secondWay);
         thread.start();
     }
+}
+```
 
-}`
+Thread class constructors.
+```java
+1. Thread()
+2. Thread(String name)
+3. Thread(Runnable)
+4. Thread(Runnable, String name)
+```
+The commonly used thread class methods
 
+`public synchronized void start()` :  is to create a separate call stack for the thread and starts the execution of the thread. JVM calls the run() method on the thread.
 
+`public void run()` : Responsible for executing the task
+
+`public static native void sleep(long millis) throws InterruptedException` : Halts the execution of thread for specified time.
+
+`public final void join() throws InterruptedException` : Wait for the current thread to die or complete the execution.
+
+`public final int getPriority()` : Returns the priority of thread
+
+`public final void setPriority(int newPriority)` : Changes the priority of this thread
+
+`public final String getName()` :  Returns thread's name.
+
+`public final synchronized void setName(String name)` : Changes the name of the thread based on passed argument.
+
+`public final void setDaemon(boolean val)` : If true mark current thread as daemon thread.
+
+`public long getId()` : Returns the identifier of this Thread.  The thread ID is a positive long number generated when this thread was created. The thread ID is unique and remains unchanged during its lifetime. When a thread is terminated, this thread ID may be reused.
+
+`public State getState()` :  Returns the state of this thread.
+
+`public final native boolean isAlive()` : Tests if this thread is alive. A thread is alive if it has been started and has not yet died.
+
+`public final boolean isDaemon()`: Checks is this thread is daemon or not
+
+`public void interrupt()` : interrupts the thread.
+
+`public boolean isInterrupted()` : tests if the thread has been interrupted.
+
+`public static boolean interrupted()` : tests if the current thread has been interrupted.
