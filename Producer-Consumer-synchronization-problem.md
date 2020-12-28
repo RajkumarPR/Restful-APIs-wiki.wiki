@@ -82,7 +82,8 @@ public class ProducerConsumer {
 The Java BlockingQueue interface, `java.util.concurrent.BlockingQueue`, represents a queue which is thread safe to put elements into, and take elements out of from. In other words, multiple threads can be inserting and taking elements concurrently from a Java BlockingQueue, without any concurrency problem.
 
 For more details I'll refer [BlockingQueue](http://tutorials.jenkov.com/java-util-concurrent/blockingqueue.html).
-```
+
+```java
 package com.rajkumar.ds.threads;
 
 import java.util.concurrent.BlockingQueue;
